@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - El Tornillo de Oro</title>
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --gold-color: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8860B;
+            --background-color: #f8f9fa;
+            --text-color: #2c2c2c;
+            --success-color: #27ae60;
+            --error-color: #c0392b;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2c2c2c 100%);
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--gold-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--gold-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold-color);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Menú desplegable de categorías */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            font-size: inherit;
+        }
+
+        .dropdown-btn:hover {
+            color: var(--gold-color);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .dropdown-btn::after {
+            content: '▼';
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.active .dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 250px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 2px solid var(--gold-color);
+            overflow: hidden;
+        }
+
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.2rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 500;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            color: var(--gold-dark);
+            padding-left: 1.5rem;
+        }
+
+        .dropdown-item-icon {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        @media (max-width: 768px) {
+            .dropdown-menu {
+                left: auto;
+                right: 0;
+            }
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--background-color) 0%, #e9ecef 100%);
+            color: var(--text-color);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 8px 30px var(--shadow);
+            border: 2px solid var(--gold-color);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid var(--gold-color);
+        }
+
+        header h1 {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--gold-color);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        }
+
+        .telefono-grupo {
+            display: flex;
+            gap: 10px;
+        }
+
+        .codigo-pais {
+            width: 80px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%);
+            color: var(--white);
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, var(--gold-color) 0%, var(--gold-light) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .mensaje-error {
+            color: var(--error-color);
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+            display: none;
+        }
+
+        .mensaje-exito {
+            background: linear-gradient(135deg, var(--success-color) 0%, #2ecc71 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(39, 174, 96, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">⚙️ El Tornillo de Oro</a>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li class="dropdown" id="categorias-dropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown(event)">
+                        Categorías <span class="sr-only">menú desplegable</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/productos" class="dropdown-item">
+                            <span class="dropdown-item-icon">📦</span>
+                            <span>Todos los productos</span>
+                        </a>
+                        <a href="/productos?categoria=herramientas-manuales" class="dropdown-item">
+                            <span class="dropdown-item-icon">🔨</span>
+                            <span>Herramientas Manuales</span>
+                        </a>
+                        <a href="/productos?categoria=herramientas-electricas" class="dropdown-item">
+                            <span class="dropdown-item-icon">⚡</span>
+                            <span>Herramientas Eléctricas</span>
+                        </a>
+                        <a href="/productos?categoria=materiales" class="dropdown-item">
+                            <span class="dropdown-item-icon">🔩</span>
+                            <span>Materiales</span>
+                        </a>
+                        <a href="/productos?categoria=seguridad" class="dropdown-item">
+                            <span class="dropdown-item-icon">🛡️</span>
+                            <span>Seguridad</span>
+                        </a>
+                    </div>
+                </li>
+                <li><a href="/productos">Productos</a></li>
+                <li><a href="/carrito">Carrito</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+    <div class="container">
+        <header>
+            <h1>⚙️ Contacto - El Tornillo de Oro</h1>
+        </header>
+
+        <div id="mensaje-exito" class="mensaje-exito">
+            Mensaje enviado correctamente.
+        </div>
+
+        <form id="formularioContacto" onsubmit="return enviarFormulario(event)">
+            <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" required>
+                <div class="mensaje-error" id="error-nombre">Por favor ingresa tu nombre</div>
+            </div>
+
+            <div class="form-group">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" required>
+                <div class="mensaje-error" id="error-apellido">Por favor ingresa tu apellido</div>
+            </div>
+
+            <div class="form-group">
+                <label for="numero">Teléfono *</label>
+                <div class="telefono-grupo">
+                    <input type="text" id="codigo-pais" name="codigo-pais" class="codigo-pais" value="+56" required>
+                    <input type="tel" id="numero" name="numero" pattern="[0-9]+" required>
+                </div>
+                <div class="mensaje-error" id="error-numero">Por favor ingresa un número válido</div>
+            </div>
+
+            <div class="form-group">
+                <label for="correo">Correo Electrónico *</label>
+                <input type="email" id="correo" name="correo" required>
+                <div class="mensaje-error" id="error-correo">Por favor ingresa un correo válido</div>
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Mensaje *</label>
+                <textarea id="mensaje" name="mensaje" required></textarea>
+                <div class="mensaje-error" id="error-mensaje">Por favor ingresa tu mensaje</div>
+            </div>
+
+            <button type="submit">Enviar Mensaje</button>
+        </form>
+    </div>
+
+    <script>
+        async function enviarFormulario(event) {
+            event.preventDefault();
+            
+            const nombre = document.getElementById('nombre');
+            const apellido = document.getElementById('apellido');
+            const codigoPais = document.getElementById('codigo-pais');
+            const numero = document.getElementById('numero');
+            const correo = document.getElementById('correo');
+            const mensaje = document.getElementById('mensaje');
+            
+            document.querySelectorAll('.mensaje-error').forEach(error => {
+                error.style.display = 'none';
+            });
+            
+            let esValido = true;
+            
+            if (!nombre.value.trim()) {
+                document.getElementById('error-nombre').style.display = 'block';
+                esValido = false;
+            }
+            
+            if (!apellido.value.trim()) {
+                document.getElementById('error-apellido').style.display = 'block';
+                esValido = false;
+            }
+            
+            if (!numero.value.trim() || !/^[0-9]+$/.test(numero.value)) {
+                document.getElementById('error-numero').style.display = 'block';
+                esValido = false;
+            }
+            
+            if (!correo.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo.value)) {
+                document.getElementById('error-correo').style.display = 'block';
+                esValido = false;
+            }
+            
+            if (!mensaje.value.trim()) {
+                document.getElementById('error-mensaje').style.display = 'block';
+                esValido = false;
+            }
+            
+            if (esValido) {
+                try {
+                    console.log('Enviando datos al servidor...');
+                    const datos = {
+                        nombre: nombre.value.trim(),
+                        apellido: apellido.value.trim(),
+                        telefono: codigoPais.value + numero.value.trim(),
+                        correo: correo.value.trim(),
+                        mensaje: mensaje.value.trim()
+                    };
+                    console.log('Datos a enviar:', datos);
+
+                    const response = await fetch('/api/contacto', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(datos)
+                    });
+
+                    console.log('Respuesta recibida:', response);
+                    const data = await response.json();
+                    console.log('Datos de respuesta:', data);
+
+                    if (response.ok && data.status === 'success') {
+                        document.getElementById('mensaje-exito').style.display = 'block';
+                        document.getElementById('formularioContacto').reset();
+                        document.getElementById('codigo-pais').value = '+56';
+                        
+                        setTimeout(() => {
+                            document.getElementById('mensaje-exito').style.display = 'none';
+                        }, 3000);
+                    } else {
+                        throw new Error(data.message || 'Error al guardar el contacto');
+                    }
+                } catch (error) {
+                    console.error('Error completo:', error);
+                    alert('Error al enviar el mensaje: ' + error.message);
+                }
+            }
+            
+            return false;
+        }
+
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const dropdown = document.getElementById('categorias-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('categorias-dropdown');
+            if (dropdown && !dropdown.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html> 

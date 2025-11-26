@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - El Tornillo de Oro</title>
+    <style>
+        :root {
+            --primary-color: #1a1a1a;
+            --gold-color: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8860B;
+            --secondary-color: #c0392b;
+            --background-color: #f8f9fa;
+            --text-color: #2c2c2c;
+            --white: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --success-color: #27ae60;
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        nav {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2c2c2c 100%);
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--gold-color);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--gold-color);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        nav ul li {
+            margin: 0;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: var(--gold-color);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        /* Menú desplegable de categorías */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-btn {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            font-size: inherit;
+        }
+
+        .dropdown-btn:hover {
+            color: var(--gold-color);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .dropdown-btn::after {
+            content: '▼';
+            font-size: 0.7rem;
+            transition: transform 0.3s ease;
+        }
+
+        .dropdown.active .dropdown-btn::after {
+            transform: rotate(180deg);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--white);
+            min-width: 250px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            border: 2px solid var(--gold-color);
+            overflow: hidden;
+        }
+
+        .dropdown.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.2rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 500;
+        }
+
+        .dropdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-item:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            color: var(--gold-dark);
+            padding-left: 1.5rem;
+        }
+
+        .dropdown-item-icon {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 2rem 0;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--white) 0%, #fafafa 100%);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .filtro-btn {
+            background: var(--white);
+            border: 2px solid var(--gold-color);
+            color: var(--primary-color);
+            padding: 0.75rem 1.8rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(212, 175, 55, 0.1);
+        }
+
+        .filtro-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+            z-index: 0;
+        }
+
+        .filtro-btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.active {
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+            border-color: var(--gold-dark);
+        }
+
+        .filtro-btn:hover::before,
+        .filtro-btn.active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .categoria-section {
+            margin-bottom: 3rem;
+        }
+
+        .categoria-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--gold-color);
+        }
+
+        .categoria-header h2 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .categoria-icon {
+            font-size: 2rem;
+        }
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .producto {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .producto:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+            border-color: var(--gold-color);
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e9ecef 100%);
+        }
+
+        .producto-header {
+            margin-bottom: 0.5rem;
+        }
+
+        .producto h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .producto-marca {
+            color: #7f8c8d;
+            font-size: 0.85rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .producto-descripcion {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .producto-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .precio {
+            font-size: 1.5rem;
+            color: var(--gold-dark);
+            font-weight: bold;
+        }
+
+        .stock {
+            color: var(--success-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            background: rgba(39, 174, 96, 0.1);
+            border-radius: 20px;
+        }
+
+        .stock.bajo {
+            color: #e67e22;
+            background: rgba(230, 126, 34, 0.1);
+        }
+
+        .stock.agotado {
+            color: var(--secondary-color);
+            background: rgba(192, 57, 43, 0.1);
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2c2c2c 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+
+        button:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #carrito {
+            position: sticky;
+            top: 100px;
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 20px var(--shadow);
+            max-width: 350px;
+            width: 100%;
+            border: 2px solid var(--gold-color);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        @media (max-width: 1024px) {
+            #carrito {
+                position: fixed;
+                right: 20px;
+                top: 80px;
+                z-index: 1000;
+            }
+        }
+
+        #carrito h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .carrito-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .carrito-total {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            text-align: right;
+            color: var(--gold-dark);
+            padding-top: 1rem;
+            border-top: 2px solid #eee;
+        }
+
+        #pagar {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%);
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        #pagar:hover {
+            background: linear-gradient(135deg, var(--gold-color) 0%, var(--gold-light) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .mensaje {
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .success {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            font-weight: 500;
+        }
+
+        .error {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: white;
+            font-weight: 500;
+        }
+
+        .productos-container {
+            display: block;
+        }
+
+        @media (max-width: 1024px) {
+            .dropdown-menu {
+                left: auto;
+                right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .filtros {
+                padding: 1rem;
+                gap: 0.5rem;
+            }
+
+            .filtro-btn {
+                padding: 0.6rem 1.2rem;
+                font-size: 0.85rem;
+            }
+
+            .dropdown-menu {
+                min-width: 200px;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #7f8c8d;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <a href="/" class="logo">⚙️ El Tornillo de Oro</a>
+            <ul>
+                <li><a href="/">Inicio</a></li>
+                <li class="dropdown" id="categorias-dropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown(event)">
+                        Categorías <span class="sr-only">menú desplegable</span>
+                    </button>
+                    <div class="dropdown-menu">
+                        <a href="/productos" class="dropdown-item">
+                            <span class="dropdown-item-icon">📦</span>
+                            <span>Todos los productos</span>
+                        </a>
+                        <a href="/productos?categoria=herramientas-manuales" class="dropdown-item">
+                            <span class="dropdown-item-icon">🔨</span>
+                            <span>Herramientas Manuales</span>
+                        </a>
+                        <a href="/productos?categoria=herramientas-electricas" class="dropdown-item">
+                            <span class="dropdown-item-icon">⚡</span>
+                            <span>Herramientas Eléctricas</span>
+                        </a>
+                        <a href="/productos?categoria=materiales" class="dropdown-item">
+                            <span class="dropdown-item-icon">🔩</span>
+                            <span>Materiales</span>
+                        </a>
+                        <a href="/productos?categoria=seguridad" class="dropdown-item">
+                            <span class="dropdown-item-icon">🛡️</span>
+                            <span>Seguridad</span>
+                        </a>
+                    </div>
+                </li>
+                <li><a href="/productos">Productos</a></li>
+                <li><a href="/carrito">Carrito</a></li>
+                <li><a href="/contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="page-header">
+            <h1>Mi Carrito de Compras</h1>
+            <p>Revisa los productos que has seleccionado</p>
+        </header>
+
+        <section id="productos-section" aria-label="Productos en el carrito">
+            <div id="productos">
+                <!-- Los productos del carrito se cargarán aquí -->
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Estado del carrito
+        let carrito = {
+            items: {},
+            total: 0
+        };
+
+        // Cargar carrito desde localStorage
+        function cargarCarrito() {
+            const carritoGuardado = localStorage.getItem('carrito');
+            if (carritoGuardado) {
+                carrito = JSON.parse(carritoGuardado);
+            }
+        }
+
+        // Guardar carrito en localStorage
+        function guardarCarrito() {
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+        }
+
+        // Productos de ferretería organizados por categorías (para obtener detalles)
+        const productos = [
+            // HERRAMIENTAS MANUALES
+            {
+                id: 1,
+                nombre: 'Martillo de Acero Profesional',
+                marca: 'Stanley',
+                categoria: 'herramientas-manuales',
+                descripcion: 'Martillo de 16 oz con mango de fibra de vidrio y cabeza de acero forjado. Ideal para carpintería y construcción.',
+                precio: 15990,
+                stock: 45,
+                imagen: 'https://www.hites.com/dw/image/v2/BDPN_PRD/on/demandware.static/-/Sites-mastercatalog_HITES/default/dw051dc4d9/images/original/mkp/10447001071/10447001071_MULTICOLOR_1.jpg?sw=1000&sh=1000'
+            },
+            {
+                id: 2,
+                nombre: 'Juego de Destornilladores Profesional',
+                marca: 'Bahco',
+                categoria: 'herramientas-manuales',
+                descripcion: 'Set de 6 destornilladores (Phillips, plano, Torx) con mangos ergonómicos y puntas imantadas.',
+                precio: 24990,
+                stock: 60,
+                imagen: 'https://media.falabella.com/sodimacCL/686506_01/w=800,h=800,fit=pad'
+            },
+            {
+                id: 3,
+                nombre: 'Alicates Universales 8"',
+                marca: 'Knipex',
+                categoria: 'herramientas-manuales',
+                descripcion: 'Alicates de corte y presión, mango antideslizante, acero cromo-vanadio de alta calidad.',
+                precio: 18990,
+                stock: 50,
+                imagen: 'https://herramientasferreteria.cl/wp-content/uploads/2024/01/44300028PDM001B.webp'
+            },
+            {
+                id: 4,
+                nombre: 'Llave Inglesa Ajustable 10"',
+                marca: 'Crescent',
+                categoria: 'herramientas-manuales',
+                descripcion: 'Llave ajustable de acero cromado, mecanismo de ajuste preciso, ideal para plomería y mecánica.',
+                precio: 12990,
+                stock: 55,
+                imagen: 'https://media.falabella.com/sodimacCL/9018034_01/w=1500,h=1500,fit=cover'
+            },
+            // HERRAMIENTAS ELÉCTRICAS
+            {
+                id: 5,
+                nombre: 'Taladro Percutor 13mm',
+                marca: 'DeWalt',
+                categoria: 'herramientas-electricas',
+                descripcion: 'Taladro inalámbrico 20V con batería Li-Ion, percutor, velocidad variable y portabrocas metálico.',
+                precio: 89990,
+                stock: 25,
+                imagen: 'https://tienda.villalba.cl/product/image/medium/7000703_78%20a%20Taladro%20Percutor%2013%20mm%20550%20W%20%20Black%2BDecker.jpg'
+            },
+            {
+                id: 6,
+                nombre: 'Sierra Circular 7 1/4"',
+                marca: 'Bosch',
+                categoria: 'herramientas-electricas',
+                descripcion: 'Sierra circular profesional 1400W, corte preciso, sistema de seguridad y guía láser integrada.',
+                precio: 129990,
+                stock: 15,
+                imagen: 'https://bpmac.cl/cdn/shop/files/SICI-7-1-4A3-2_LA_700x700.jpg?v=1749616827'
+            },
+            {
+                id: 7,
+                nombre: 'Pulidora Angular 4 1/2"',
+                marca: 'Makita',
+                categoria: 'herramientas-electricas',
+                descripcion: 'Pulidora angular 720W, perfecta para corte y desbaste de metal, con protección contra sobrecarga.',
+                precio: 69990,
+                stock: 20,
+                imagen: 'https://media.falabella.com/falabellaCL/123152549_01/w=1500,h=1500,fit=pad'
+            },
+            {
+                id: 8,
+                nombre: 'Atornillador Eléctrico Inalámbrico',
+                marca: 'Black+Decker',
+                categoria: 'herramientas-electricas',
+                descripcion: 'Atornillador compacto 12V, batería recargable, luz LED, ideal para trabajos de precisión.',
+                precio: 34990,
+                stock: 40,
+                imagen: 'https://media.falabella.com/sodimacCL/7326386_001/w=800,h=800,fit=pad'
+            },
+            // MATERIALES
+            {
+                id: 9,
+                nombre: 'Tornillos Autorroscantes Caja 1kg',
+                marca: 'Tornillos Premium',
+                categoria: 'materiales',
+                descripcion: 'Caja de tornillos autorroscantes zincados, varios tamaños (3.5x16mm a 4.5x50mm), 1kg aprox.',
+                precio: 8990,
+                stock: 80,
+                imagen: 'https://dojiw2m9tvv09.cloudfront.net/73975/product/km20822031.jpg'
+            },
+            {
+                id: 10,
+                nombre: 'Pintura Látex Interior 4L',
+                marca: 'ColorPlus',
+                categoria: 'materiales',
+                descripcion: 'Pintura látex lavable, acabado mate, alta cubrición, disponible en múltiples colores.',
+                precio: 19990,
+                stock: 35,
+                imagen: 'https://http2.mlstatic.com/D_Q_NP_740068-MLU69331425112_052023-O.webp'
+            },
+            {
+                id: 11,
+                nombre: 'Cable Eléctrico 2.5mm² x 100m',
+                marca: 'CablePro',
+                categoria: 'materiales',
+                descripcion: 'Cable eléctrico THWN 2.5mm², 100 metros, ideal para instalaciones residenciales.',
+                precio: 34990,
+                stock: 30,
+                imagen: 'https://d2mef2yp6u2brg.cloudfront.net/catalog/product/cache/d17a99641406509a31ae0d0c19658be4/l/-/l-h_rollo_2_1_1_1.jpeg'
+            },
+            // SEGURIDAD
+            {
+                id: 12,
+                nombre: 'Casco de Seguridad Industrial',
+                marca: 'SafetyFirst',
+                categoria: 'seguridad',
+                descripcion: 'Casco clase A, ajuste por rosca, suspensión de 4 puntos, cumple normativa ANSI.',
+                precio: 12990,
+                stock: 50,
+                imagen: 'https://www.apro.cl/cdn/shop/files/10800000060800-Casco-Vgard-Gorra-Amarillo-F1.jpg?v=1754421451&width=1214'
+            },
+            {
+                id: 13,
+                nombre: 'Guantes de Seguridad Cuero',
+                marca: 'ProtectMax',
+                categoria: 'seguridad',
+                descripcion: 'Guantes de cuero resistente, protección contra cortes y abrasiones, tallas S-XL disponibles.',
+                precio: 8990,
+                stock: 65,
+                imagen: 'https://www.apro.cl/cdn/shop/files/Guantecabritilla.jpg?v=1716924697&width=1000'
+            },
+            {
+                id: 14,
+                nombre: 'Gafas de Seguridad Anti-vaho',
+                marca: 'VisionSafe',
+                categoria: 'seguridad',
+                descripcion: 'Gafas de protección con lentes anti-vaho, protección UV, diseño ergonómico y cómodo.',
+                precio: 5990,
+                stock: 70,
+                imagen: 'https://http2.mlstatic.com/D_NQ_NP_861486-CBT91302900377_082025-O.webp'
+            }
+        ];
+
+        let categoriaActiva = 'todos';
+
+        // Obtener icono de categoría
+        function getCategoriaIcon(categoria) {
+            const icons = {
+                'herramientas-manuales': '🔨',
+                'herramientas-electricas': '⚡',
+                'materiales': '🔩',
+                'seguridad': '🛡️'
+            };
+            return icons[categoria] || '📦';
+        }
+
+        // Obtener clase de stock
+        function getStockClass(stock) {
+            if (stock === 0) return 'agotado';
+            if (stock < 10) return 'bajo';
+            return '';
+        }
+
+        // Formatear precio
+        function formatearPrecio(precio) {
+            return precio.toLocaleString('es-CL');
+        }
+
+        // Cargar productos del carrito
+        function cargarProductosCarrito() {
+            cargarCarrito();
+            const productosDiv = document.getElementById('productos');
+
+            if (Object.keys(carrito.items).length === 0) {
+                productosDiv.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🛒</div>
+                        <p>Tu carrito está vacío</p>
+                        <a href="/productos" style="display: inline-block; margin-top: 1rem; padding: 0.8rem 2rem; background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">Ver Productos</a>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="productos">';
+            Object.entries(carrito.items).forEach(([id, item]) => {
+                const productoCompleto = productos.find(p => p.id === parseInt(id));
+                html += `
+                    <article class="producto" data-id="${id}">
+                        <img src="${item.imagen || productoCompleto?.imagen || ''}" alt="${item.nombre}" class="producto-imagen" loading="lazy" 
+                             onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'400\'%3E%3Crect fill=\'%23f5f5f5\' width=\'400\' height=\'400\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' font-size=\'24\' fill=\'%23999\'%3E📦 Sin imagen%3C/text%3E%3C/svg%3E';">
+                        <div class="producto-header">
+                            <h3>${item.nombre}</h3>
+                            <p class="producto-marca">${item.marca || productoCompleto?.marca || ''}</p>
+                        </div>
+                        <div class="producto-info">
+                            <div>
+                                <span class="precio">$${formatearPrecio(item.precio)}</span>
+                                <p style="margin-top: 0.5rem; color: #7f8c8d;">Cantidad: ${item.cantidad}</p>
+                                <p style="margin-top: 0.5rem; font-weight: 600; color: var(--gold-dark);">Subtotal: $${formatearPrecio(item.precio * item.cantidad)}</p>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                            <button onclick="quitarDelCarrito(${id})" style="flex: 1; background: var(--secondary-color);">
+                                Quitar uno
+                            </button>
+                            <button onclick="eliminarDelCarrito(${id})" style="flex: 1; background: var(--secondary-color);">
+                                Eliminar
+                            </button>
+                        </div>
+                    </article>
+                `;
+            });
+            html += '</div>';
+
+            // Agregar resumen del carrito
+            html += `
+                <div style="background: var(--white); padding: 2rem; border-radius: var(--border-radius); box-shadow: 0 4px 15px var(--shadow); margin-top: 2rem; border: 2px solid var(--gold-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                        <h2 style="color: var(--primary-color); font-size: 1.8rem;">Resumen del Pedido</h2>
+                    </div>
+                    <div style="border-top: 2px solid #eee; padding-top: 1rem; margin-bottom: 1rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                            <span>Subtotal:</span>
+                            <span>$${formatearPrecio(carrito.total)}</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 1.5rem; font-weight: bold; color: var(--gold-dark); margin-top: 1rem; padding-top: 1rem; border-top: 2px solid #eee;">
+                            <span>Total:</span>
+                            <span>$${formatearPrecio(carrito.total)}</span>
+                        </div>
+                    </div>
+                    <button onclick="pagar()" style="width: 100%; padding: 1rem; font-size: 1.1rem; background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-color) 100%); color: var(--white); font-weight: 700; border: none; border-radius: 8px; cursor: pointer; transition: all 0.3s ease;">
+                        Proceder al Pago
+                    </button>
+                    <a href="/productos" style="display: block; text-align: center; margin-top: 1rem; color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                        ← Continuar comprando
+                    </a>
+                </div>
+            `;
+
+            productosDiv.innerHTML = html;
+        }
+
+        // Función para abrir/cerrar el menú desplegable
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const dropdown = document.getElementById('categorias-dropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Cerrar el menú al hacer clic fuera
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('categorias-dropdown');
+            if (!dropdown.contains(event.target)) {
+                dropdown.classList.remove('active');
+            }
+        });
+
+        // Cargar categoría desde URL
+        function obtenerCategoriaDeURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('categoria') || 'todos';
+        }
+
+
+        // Guardar carrito en localStorage
+        function guardarCarrito() {
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+        }
+
+        // Cargar carrito desde localStorage
+        function cargarCarrito() {
+            const carritoGuardado = localStorage.getItem('carrito');
+            if (carritoGuardado) {
+                carrito = JSON.parse(carritoGuardado);
+            }
+        }
+
+        // Agregar producto al carrito
+        function agregarAlCarrito(productoId) {
+            const producto = productos.find(p => p.id === productoId);
+            if (!producto) return;
+
+            // Cargar carrito actual
+            cargarCarrito();
+
+            if (carrito.items[productoId]) {
+                if (carrito.items[productoId].cantidad >= producto.stock) {
+                    mostrarMensaje('No hay suficiente stock', 'error');
+                    return;
+                }
+                carrito.items[productoId].cantidad++;
+            } else {
+                carrito.items[productoId] = {
+                    nombre: producto.nombre,
+                    precio: producto.precio,
+                    cantidad: 1,
+                    imagen: producto.imagen,
+                    marca: producto.marca
+                };
+            }
+
+            carrito.total += producto.precio;
+            guardarCarrito();
+            mostrarMensaje(`${producto.nombre} agregado al carrito`, 'success');
+        }
+
+        // Quitar producto del carrito (reducir cantidad)
+        function quitarDelCarrito(productoId) {
+            cargarCarrito();
+            if (!carrito.items[productoId]) return;
+
+            const item = carrito.items[productoId];
+            carrito.total -= item.precio;
+
+            if (item.cantidad > 1) {
+                item.cantidad--;
+            } else {
+                delete carrito.items[productoId];
+            }
+
+            guardarCarrito();
+            cargarProductosCarrito();
+        }
+
+        // Eliminar producto completamente del carrito
+        function eliminarDelCarrito(productoId) {
+            cargarCarrito();
+            if (!carrito.items[productoId]) return;
+
+            const item = carrito.items[productoId];
+            carrito.total -= item.precio * item.cantidad;
+            delete carrito.items[productoId];
+
+            guardarCarrito();
+            cargarProductosCarrito();
+        }
+
+
+        // Procesar el pago
+        async function pagar() {
+            cargarCarrito();
+            
+            if (Object.keys(carrito.items).length === 0) {
+                mostrarMensaje('El carrito está vacío', 'error');
+                return;
+            }
+
+            mostrarMensaje('Iniciando pago con Webpay...', 'success');
+            
+            try {
+                // Asegurarnos que el total sea un número entero
+                const totalEntero = Math.round(carrito.total);
+                
+                // Llamar al backend para crear la transacción
+                const response = await fetch('/crear-transaccion', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        total: totalEntero,
+                        productos: Object.entries(carrito.items).map(([id, item]) => ({
+                            id: parseInt(id),
+                            nombre: item.nombre,
+                            precio: item.precio,
+                            cantidad: item.cantidad
+                        }))
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.error);
+                }
+                
+                if (!data.url) {
+                    throw new Error('No se recibió la URL de pago');
+                }
+                
+                // Limpiar carrito después de iniciar el pago
+                localStorage.removeItem('carrito');
+                
+                // Redirigir a Webpay
+                window.location.href = data.url;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                mostrarMensaje('Error al procesar el pago: ' + error.message, 'error');
+            }
+        }
+
+        // Mostrar mensajes
+        function mostrarMensaje(texto, tipo) {
+            const mensaje = document.createElement('div');
+            mensaje.className = `mensaje ${tipo}`;
+            mensaje.textContent = texto;
+            document.body.appendChild(mensaje);
+
+            setTimeout(() => {
+                mensaje.remove();
+            }, 3000);
+        }
+
+        // Inicializar la página
+        window.onload = function() {
+            cargarProductosCarrito();
+        };
+    </script>
+</body>
+</html> 
